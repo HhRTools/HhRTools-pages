@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Important: when Fusion refuses or fails - MultiPattern | HhRTools</title>
+    <meta name="description" content="MultiPattern for Autodesk Fusion: please read before you use Loop / Wrap or buy the add-in. Where Fusion's limits apply and what helps.">
+    <style>
+        body { 
+            font-family: sans-serif; 
+            line-height: 1.6; 
+            color: #333; 
+            background-color: #fafafa;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 750px;
+            background: #ffffff;
+            padding: 40px;
+            margin: 40px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: left; 
+        }
+        .logo {
+            display: block;
+            max-width: 180px;
+            margin: 0 0 20px 0;
+        }
+        h1 { 
+            font-size: 2.2em;
+            border-bottom: 2px solid #eee; 
+            padding-bottom: 12px; 
+            margin-top: 0;
+        }
+        h2 { 
+            font-size: 1.5em;
+            margin-top: 30px; 
+            color: #111;
+        }
+        h3 {
+            font-size: 1.2em;
+            margin-top: 20px;
+            color: #0055b8;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .pattern-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+            background: #f4f6f8;
+            padding: 15px;
+            border-radius: 6px;
+        }
+        .pattern-item {
+            font-weight: 500;
+        }
+        .cta-button {
+            display: inline-block;
+            background-color: #0696d7;
+            color: #ffffff !important;
+            padding: 12px 24px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            margin-top: 15px;
+            transition: background-color 0.2s;
+        }
+        .cta-button:hover {
+            background-color: #0055b8;
+        }
+        .links {
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .footer { 
+            margin-top: 50px; 
+            font-size: 0.9em; 
+            color: #666; 
+            border-top: 1px solid #eee; 
+            padding-top: 20px; 
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .gallery a {
+            display: block;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            border-radius: 6px;
+            background: #f4f6f8;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+            transition: transform 0.15s;
+        }
+        .gallery a:hover { transform: scale(1.05); }
+        .gallery img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            cursor: zoom-in;
+        }
+        table.where { border-collapse: collapse; width: 100%; margin-top: 10px; font-size: 0.95em; }
+        table.where th, table.where td { border: 1px solid #e3e6ea; padding: 8px 10px; text-align: left; vertical-align: top; }
+        table.where th { background: #f4f6f8; }
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            cursor: zoom-out;
+            overflow: auto;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: none;
+            max-height: none;
+            box-shadow: 0 0 20px #000;
+        }
+        .lightbox .close {
+            position: fixed;
+            top: 12px;
+            right: 20px;
+            color: #fff;
+            font-size: 36px;
+            line-height: 1;
+        }
+    </style>
+    <style>
+        .warnbox { border-left: 5px solid #d9534f; background: #fff5f5; padding: 12px 16px; margin: 20px 0; }
+        h2 { border-top: 1px solid #eee; padding-top: 18px; }
+    </style>
+    <link rel="icon" type="image/png" href="/HhRTools-pages/logo.png">
+</head>
+<body>
+    <div class="container">
+        <img class="logo" src="/HhRTools-pages/logo.png" alt="HhRTools Logo">
+        <h1>Important - please read</h1>
+        <p><a href="index.html">&larr; Back to MultiPattern</a></p>
+
+        <div class="warnbox">
+            <strong>Please read before you use Loop / Wrap, or buy the add-in for it.</strong><br>
+            MultiPattern calculates the pattern and creates it as a sketch (the template) on or around your body.
+            Cutting, stamping and embossing are done by <strong>Fusion's own features</strong> (Emboss, Split Face, Offset Faces),
+            which the add-in starts with that sketch. So <strong>Fusion's limits apply</strong>. On curved bodies a step can be slow or fail.
+            Please test on a copy of your body first.
+        </div>
+
+        <p>The add-in does not model, delete or change any geometry of your body itself. It only creates the basis for Fusion's calculation:
+        the pattern as sketch curves (and, on curved faces, a helper plane for the sketch). Everything that changes your body is calculated and carried out by Fusion.
+        If Fusion cannot carry out a step, you are left with the sketch. You can use it by hand.</p>
+
+        <h2>Image Trace: leave the emboss depth at 0</h2>
+        <ul>
+            <li>With Image Trace it is better to leave the emboss depth at <strong>0</strong>. Otherwise everything up to the outer contour is extruded, not only your drawing.</li>
+            <li>Use the sketch and make the emboss or cut by hand in Fusion.</li>
+        </ul>
+
+        <h2>Flat faces (box, tilted sides, rings of flat faces)</h2>
+        <ul>
+            <li>Emboss with Fusion's Emboss feature.</li>
+            <li>Rounded edges: when embossing INTO the body (negative depth), the depth must be smaller than the smallest edge radius. Raised emboss is not affected.</li>
+            <li>Faces with holes, cut-outs or an earlier emboss can make the emboss fail or leave a gap at the seam.</li>
+            <li>A pattern that crosses an edge between two faces can get a small notch.</li>
+        </ul>
+
+        <h2>Curved revolved faces (vase, bowl, cone)</h2>
+        <ul>
+            <li>The pattern is calculated on the surface itself. The timeline gets three steps: sketch, Split Face, Offset Faces. Depth 0 = sketch only.</li>
+            <li>Raised emboss (positive depth) and cutting into the body (negative depth) both work, as long as the pattern stays inside the edge (see below).</li>
+            <li>Fusion is slow here: many cells can take a long time, and so does the live preview. Use few cells to try, the preview is optional.</li>
+            <li>The calculation time grows with the number of splines (the number of cells and the points on each spline). Complex shapes with many cells (for example Random Bionic or Voronoi) can take many minutes and Fusion may seem frozen. Start with few or large cells.</li>
+            <li>Fusion can refuse with "Offset Faces failed". The timeline stays intact. Changing Width or Height by 0.01 mm sometimes helps.</li>
+            <li>Use "Even gap" to keep the gap constant. Without it, cells and gaps get narrower where the body gets narrower. Very narrow cells with a deep depth can fail.</li>
+        </ul>
+
+        <h2>One curved part of a face (e.g. one side of a bottle)</h2>
+        <ul>
+            <li>Works like the revolved faces above (sketch, Split Face, Offset Faces). The pattern covers the width of the selected face only, cells end at its edge (no seamless pattern).</li>
+        </ul>
+
+        <h2>Patterns on or over an edge: reliable only on cylinders and boxes</h2>
+        <ul>
+            <li>A pattern that touches an edge of the body or runs over it works reliably only on cylinders and boxes (flat faces).</li>
+            <li>On all other shapes (vase, bowl, cone, one curved part of a face and so on) the result can be unpredictable or the step fails. Fusion may stop with an error (for example "Offset Faces failed") or leave out the cells at the edge without any message. This also applies to raised emboss on a vase or bowl.</li>
+            <li><strong>Tip:</strong> let the pattern start a little below the edge (Margin Y or Offset greater than 0). Very small corner radii (around 0.1 mm) directly at an edge make it worse.</li>
+            <li>Geometry that only covers a small part around an edge (for example a circle that runs over the corner of a hexagon head, or a chain of flat faces with slightly rounded edges) can give unpredictable results or errors. This is a limit of Fusion itself, not of the add-in.</li>
+        </ul>
+
+        <h2>Fusion is very strict about geometry that lies exactly on an edge</h2>
+        <ul>
+            <li>If a point, a curve end or a cut lies exactly on an edge of the body (for example a cell touching the top or bottom edge, or a cell that ends exactly at the seam), Fusion's modeling kernel often cannot build the result. The step then fails (yellow or red in the timeline, e.g. "Offset Faces failed" or a general modeling error). The cause is the coincident geometry, not your settings, and not a defect of the pattern.</li>
+            <li>Do not be put off by such an error. A tiny change in the geometry is often enough to fix it: change a margin, the offset, the width or the height by <strong>0.01 mm</strong> (the direction that helps depends on the shape, so try both signs). The pattern hardly changes, but nothing lies exactly on the edge any more.</li>
+            <li>Random patterns (Voronoi, Voronoi Soft, Random Bionic, Random Lines, Random Circles, Random Stars, Geo Abstract): press <strong>Generate</strong>. It creates a new random variation of the same pattern, so the cells end up in different places.</li>
+            <li>If it still fails, look at the preview first and check that no cell ends exactly on an edge, then confirm with OK. Everything the add-in has already created stays in the timeline, so you can see which step failed.</li>
+        </ul>
+
+        <h2>One cell that Fusion cannot do stops everything</h2>
+        <ul>
+            <li>All cells are cut, offset or embossed in one step. If Fusion cannot process a single cell (or one piece of geometry) and no small change of the geometry helps, Fusion aborts the whole step: none of the other cells are done either. The add-in cannot skip the bad cell, this is how Fusion works.</li>
+            <li>Look at the preview and find the cell that sits on an edge or is very small. Change the pattern a little (press "Generate" for random patterns, change Count, Size, Gap or a margin) so that this cell looks different, then try again. Everything the add-in has created stays in the timeline.</li>
+        </ul>
+
+        <h2>Not supported: patterns that reach the opposite side</h2>
+        <ul>
+            <li>If a cell runs around a curved edge to the opposite face, the pattern cuts itself: Fusion cuts the selected face from the front AND from the back, the cells come out wrong and Offset Faces fails. This also happens by hand.</li>
+            <li>Therefore a chain of curved faces without a flat face (e.g. a bent, flat body with rounded corners, front and back selected) is blocked. Select a single curved face or a flat face with rounded edges instead.</li>
+        </ul>
+
+        <h2>Not supported yet: sphere, pyramid, torus, spiral and similar bodies</h2>
+        <ul>
+            <li>Complete spheres, tori, pyramids, spirals (helix) and all bodies that share their properties are not supported yet. The add-in blocks them and shows a red message in the info field.</li>
+            <li>A piece of a sphere or torus (for example a bowl turned from a profile with an arc) works, a complete sphere or torus does not.</li>
+        </ul>
+
+        <p style="margin-top: 25px;"><strong>Tip: test on a copy of your body first.</strong></p>
+        <p><a href="index.html">&larr; Back to MultiPattern</a></p>
+
+        <div class="footer">
+            <p class="links">
+                <a href="mailto:HhRTools@gmail.com">Support</a>
+                <a href="https://hhrtools.github.io/HhRTools-pages/terms.html">License Terms &amp; Refund Policy</a>
+                <a href="https://hhrtools.github.io/HhRTools-pages/privacy.html">Privacy Policy</a>
+                <a href="https://hhrtools.github.io/HhRTools-pages/impressum.html">Impressum</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

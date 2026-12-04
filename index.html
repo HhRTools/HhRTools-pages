@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MultiPattern - Parametric Pattern Generator Add-in for Fusion 360 | HhRTools</title>
-    <meta name="description" content="MultiPattern: Fusion 360 add-in and addon with more than 12 pattern generators (Voronoi, Honeycomb, Bionic, and more) for 3D printing, laser cutting and CNC.">
+    <meta name="description" content="MultiPattern: Fusion 360 add-in to emboss, cut or punch 17 parametric patterns (Voronoi, Honeycomb, Bionic, Image Trace and more) onto flat faces, cylinders, boxes, vases, bowls and cones. For 3D printing, laser cutting, engraving and CNC.">
     <style>
         body { 
             font-family: sans-serif; 
@@ -95,6 +95,60 @@
             border-top: 1px solid #eee; 
             padding-top: 20px; 
         }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .gallery a {
+            display: block;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            border-radius: 6px;
+            background: #f4f6f8;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+            transition: transform 0.15s;
+        }
+        .gallery a:hover { transform: scale(1.05); }
+        .gallery img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            cursor: zoom-in;
+        }
+        table.where { border-collapse: collapse; width: 100%; margin-top: 10px; font-size: 0.95em; }
+        table.where th, table.where td { border: 1px solid #e3e6ea; padding: 8px 10px; text-align: left; vertical-align: top; }
+        table.where th { background: #f4f6f8; }
+        .warnlink { display: block; margin-top: 20px; padding: 12px 16px; border: 2px solid #d9534f; background: #fff5f5; border-radius: 6px; color: #b52b27 !important; font-weight: bold; text-decoration: none; }
+        .warnlink:hover { background: #ffe8e8; }
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            cursor: zoom-out;
+            overflow: auto;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img {
+            max-width: none;
+            max-height: none;
+            box-shadow: 0 0 20px #000;
+        }
+        .lightbox .close {
+            position: fixed;
+            top: 12px;
+            right: 20px;
+            color: #fff;
+            font-size: 36px;
+            line-height: 1;
+        }
     </style>
     <link rel="icon" type="image/png" href="/HhRTools-pages/logo.png">
 </head>
@@ -110,9 +164,9 @@
         <h2>Featured Product</h2>
         
         <h3>MultiPattern – Parametric Surface Pattern Generator</h3>
-        <p><strong>MultiPattern</strong> is a versatile Autodesk® Fusion® add-in designed for creating parametric surface patterns directly on any planar face or sketch boundary. Easily generate custom geometries with real-time live preview, precise margin adjustments, and instant sketch output for extrusions, cuts, or engraving.</p>
+        <p><strong>MultiPattern</strong> is an Autodesk® Fusion® add-in that puts a parametric pattern onto your 3D model. You can <strong>emboss</strong> it (raised), <strong>cut or punch</strong> it into the body (engraved, or right through a thin wall), or simply get the pattern as a <strong>sketch</strong> for your own extrudes and cuts. It works on flat faces, around cylinders, boxes and prisms, and on curved parts such as vases, bowls, cones and bottles. A live preview shows the pattern before anything is created. Version 1.3 is written in C++ for a much faster preview and calculation.</p>
 
-        <h4>More than 12 Included Pattern Generators:</h4>
+        <h4>17 Included Pattern Generators:</h4>
         <div class="pattern-grid">
             <div class="pattern-item">✔ Asanoha</div>
             <div class="pattern-item">✔ Basket Weave</div>
@@ -129,7 +183,45 @@
             <div class="pattern-item">✔ Stars</div>
             <div class="pattern-item">✔ Triangles</div>
             <div class="pattern-item">✔ Voronoi</div>
+            <div class="pattern-item">✔ Voronoi Soft</div>
+            <div class="pattern-item">✔ Image Trace</div>
         </div>
+
+        <div class="gallery">
+            <a href="pics/Asanoha.png" title="Asanoha"><img src="pics/Asanoha.png" alt="Asanoha" loading="lazy"></a>
+            <a href="pics/Basket.png" title="Basket Weave"><img src="pics/Basket.png" alt="Basket Weave" loading="lazy"></a>
+            <a href="pics/Bionic.png" title="Bionic"><img src="pics/Bionic.png" alt="Bionic" loading="lazy"></a>
+            <a href="pics/Bricks_Grid_Nuts.png" title="Bricks / Grid / Nuts"><img src="pics/Bricks_Grid_Nuts.png" alt="Bricks / Grid / Nuts" loading="lazy"></a>
+            <a href="pics/Circles.png" title="Circles"><img src="pics/Circles.png" alt="Circles" loading="lazy"></a>
+            <a href="pics/Drops.png" title="Drops"><img src="pics/Drops.png" alt="Drops" loading="lazy"></a>
+            <a href="pics/Geoabstract.png" title="GeoAbstract"><img src="pics/Geoabstract.png" alt="GeoAbstract" loading="lazy"></a>
+        </div>
+
+        <div class="lightbox" id="lightbox"><span class="close">&times;</span><img id="lightbox-img" alt=""></div>
+
+
+        <h4>Emboss, cut or punch - on which bodies?</h4>
+        <table class="where">
+            <tr><th>Body / face</th><th>What you can do</th></tr>
+            <tr><td><strong>Flat face</strong></td><td>Emboss with Fusion's Emboss feature (depth, tangent chain, live preview), or "Cut only" to split the face along the pattern. Also pattern sketch only.</td></tr>
+            <tr><td><strong>Cylinder</strong> (full or part of it)</td><td>Pattern laid seamlessly around the whole cylinder. Emboss, cut, or punch through the wall.</td></tr>
+            <tr><td><strong>Box and multi-sided prism</strong></td><td>Pattern wraps around several selected faces, also over sharp corners. Emboss or cut.</td></tr>
+            <tr><td><strong>Vase, bowl, cone, bottle</strong></td><td>Pattern follows the curve. "Even gap" keeps the gap width the same at every radius. Raised emboss and cut both work. A pattern that overhangs the edge of the body can fail, so keep it inside the edge.</td></tr>
+            <tr><td><strong>One curved part of a face</strong></td><td>For example one bent strip, extruded from a spline. Emboss or cut.</td></tr>
+        </table>
+
+        <h4>More features:</h4>
+        <ul>
+            <li>Emboss steps are collected in one timeline group, so you can undo or edit them together.</li>
+            <li>Negative offset: the pattern is calculated beyond the top and bottom edge, so cells run over the edge.</li>
+            <li><strong>Image Trace:</strong> turns your own PNG, JPG or BMP drawing into smooth spline outlines and repeats it as a pattern. Leave the emboss depth at 0 here, otherwise everything up to the outer contour is extruded.</li>
+            <li>Flip X / Flip Y, Vertical, margins, offset and a preview quality setting (Low / Mid / High).</li>
+            <li>Input check: wrong values are named in red, nothing is calculated until they are fixed.</li>
+        </ul>
+
+        <p><em>Not supported: complete spheres, tori, pyramids and spirals. A chain of curved faces needs at least one flat face. The pattern is created as sketch curves and Fusion's own features (Emboss, Split Face, Offset Faces) do the work, so Fusion's limits apply: on curved bodies a calculation can be slow or fail, especially for patterns that touch or cross an edge. Cylinders and boxes are the most reliable. Please test on a copy of your body first.</em></p>
+
+        <a class="warnlink" href="warning.html">&#9888; IMPORTANT: Where Fusion refuses or fails - please read before you buy &rarr;</a>
 
         <p style="margin-top: 25px;">
             <a class="cta-button" href="https://marketplace.autodesk.com/apps/e949f00f-e46c-4df0-9083-0cfe2c084a34" target="_blank" rel="noopener">Get MultiPattern on Autodesk App Store →</a>
@@ -145,5 +237,23 @@
         </div>
     </div>
 
+
+    <script>
+        (function () {
+            var box = document.getElementById('lightbox');
+            var big = document.getElementById('lightbox-img');
+            document.querySelectorAll('.gallery a').forEach(function (a) {
+                a.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    big.src = a.getAttribute('href');
+                    big.alt = a.title;
+                    box.classList.add('open');
+                });
+            });
+            function zu() { box.classList.remove('open'); big.src = ''; }
+            box.addEventListener('click', zu);
+            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') zu(); });
+        })();
+    </script>
 </body>
 </html>
